@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleStride</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for "Inter" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style the multi-colored logo using specific RGB values */
+        .brand-logo-multicolor .S { color: rgb(255, 99, 71); }
+        .brand-logo-multicolor .t { color: rgb(255, 140, 0); }
+        .brand-logo-multicolor .y { color: rgb(255, 215, 0); }
+        .brand-logo-multicolor .l { color: rgb(50, 205, 50); }
+        .brand-logo-multicolor .e { color: rgb(60, 179, 113); }
+        .brand-logo-multicolor .S2 { color: rgb(0, 191, 255); }
+        .brand-logo-multicolor .t2 { color: rgb(138, 43, 226); }
+        .brand-logo-multicolor .r { color: rgb(255, 20, 147); }
+        .brand-logo-multicolor .i { color: rgb(240, 128, 128); }
+        .brand-logo-multicolor .d { color: rgb(218, 165, 32); }
+        .brand-logo-multicolor .e2 { color: rgb(0, 255, 255); }
+
+        /* Modal and overlay styling */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            z-index: 1001;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md rounded-b-xl p-4 md:p-6 lg:p-8">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" id="brand-logo" class="brand-logo-multicolor text-2xl font-bold transition-colors">
+                <span class="S">S</span><span class="t">t</span><span class="y">y</span><span class="l">l</span><span class="e">e</span><span class="S2">S</span><span class="t2">t</span><span class="r">r</span><span class="i">i</span><span class="d">d</span><span class="e2">e</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <nav id="mobile-menu" class="hidden absolute top-16 left-0 right-0 bg-white shadow-md rounded-b-xl py-4 flex-col items-center space-y-4 md:static md:flex md:flex-row md:space-y-0 md:space-x-6">
+                    <a href="#" id="home-link" class="text-gray-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#" id="about-link" class="text-gray-600 hover:text-blue-600 transition-colors">About</a>
+                    <button id="contact-button" class="text-gray-600 hover:text-blue-600 transition-colors">Contact</button>
+                </nav>
+                <!-- Shopping Cart Icon -->
+                <button id="cart-button" class="p-2 rounded-md hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main class="container mx-auto px-4 py-12 md:py-24">
+        <!-- Products Section (Initially Visible) -->
+        <section id="products-section">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 text-center mb-12">Latest Styles & Sparkles</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+                <!-- 10 Shoes -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Casual Sneakers"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Casual+Sneakers"
+                    data-price="2000"
+                    data-description="The perfect everyday sneaker for comfort and style. Features a breathable fabric and a cushioned sole, suitable for all-day wear.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Casual+Sneakers" alt="Casual Sneakers" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Casual Sneakers</h3>
+                        <p class="text-gray-600 mt-1">₹ 2000</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Running Shoes"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Running+Shoes"
+                    data-price="3000"
+                    data-description="Designed for performance, these running shoes offer superior support and lightweight cushioning for your best run yet.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Running+Shoes" alt="Running Shoes" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Running Shoes</h3>
+                        <p class="text-gray-600 mt-1">₹ 3000</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Formal Shoes"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Formal+Shoes"
+                    data-price="5000"
+                    data-description="Elevate your professional look with these classic formal shoes. Crafted with a polished finish and a comfortable fit for long days.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Formal+Shoes" alt="Formal Shoes" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Formal Shoes</h3>
+                        <p class="text-gray-600 mt-1">₹ 5000</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Comfort Loafers"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Comfort+Loafers"
+                    data-price="1000"
+                    data-description="Slip into comfort with these stylish loafers. Their soft material and cushioned insole make them a perfect choice for casual outings.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Comfort+Loafers" alt="Loafers" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Comfort Loafers</h3>
+                        <p class="text-gray-600 mt-1">₹ 1000</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Sport Sandals"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Sport+Sandals"
+                    data-price="500"
+                    data-description="Lightweight and durable, these sport sandals are built for adventure. The adjustable straps provide a secure fit for any activity.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Sport+Sandals" alt="Sport Sandals" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Sport Sandals</h3>
+                        <p class="text-gray-600 mt-1">₹ 500</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Flip-flops"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Flip-flops"
+                    data-price="200"
+                    data-description="The ultimate in casual footwear. These classic flip-flops are soft, durable, and perfect for the beach or poolside relaxation.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Flip-flops" alt="Flip-flops" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Flip-flops</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Hiking Boots"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Hiking+Boots"
+                    data-price="10000"
+                    data-description="Built for rugged terrain, these hiking boots provide excellent ankle support and a non-slip grip. Ideal for your next outdoor adventure.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Hiking+Boots" alt="Hiking Boots" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Hiking Boots</h3>
+                        <p class="text-gray-600 mt-1">₹ 10000</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Espadrilles"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Espadrilles"
+                    data-price="500"
+                    data-description="These stylish espadrilles bring a touch of European flair to your wardrobe. The woven sole and comfortable canvas upper are perfect for warm weather.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Espadrilles" alt="Espadrilles" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Espadrilles</h3>
+                        <p class="text-gray-600 mt-1">₹ 500</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Chelsea Boots"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Chelsea+Boots"
+                    data-price="3000"
+                    data-description="A versatile and timeless boot. The elastic side panels make them easy to wear, while the premium leather gives them a sharp, polished look.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Chelsea+Boots" alt="Chelsea Boots" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Chelsea Boots</h3>
+                        <p class="text-gray-600 mt-1">₹ 3000</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Ballet Flats"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Ballet+Flats"
+                    data-price="1000"
+                    data-description="Simple, elegant, and comfortable. These ballet flats are a wardrobe staple, perfect for both office wear and weekend outings.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Ballet+Flats" alt="Ballet Flats" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Ballet Flats</h3>
+                        <p class="text-gray-600 mt-1">₹ 1000</p>
+                    </div>
+                </div>
+
+                <!-- 10 Rings -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Rose Gold Ring"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Rose+Gold+Ring"
+                    data-price="200"
+                    data-description="A delicate and romantic ring featuring a beautiful rose gold finish. Perfect for adding a touch of warmth and elegance to any outfit.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Rose+Gold+Ring" alt="Rose Gold Ring" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Rose Gold Ring</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Classic Silver Band"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Classic+Silver+Band"
+                    data-price="100"
+                    data-description="A timeless and simple silver band. Its polished finish and clean lines make it a versatile accessory for both men and women.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Classic+Silver+Band" alt="Silver Band" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Classic Silver Band</h3>
+                        <p class="text-gray-600 mt-1">₹ 100</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Emerald-cut Ring"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Emerald-cut+Ring"
+                    data-price="300"
+                    data-description="This stunning ring features a vibrant emerald-cut stone, catching the light with every movement. A true statement piece.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Emerald-cut+Ring" alt="Emerald Ring" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Emerald-cut Ring</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Ruby Red Ring"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Ruby+Red+Ring"
+                    data-price="300"
+                    data-description="A bold and beautiful ring with a rich, faux ruby red stone. It adds a pop of color and luxury to your hand.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Ruby+Red+Ring" alt="Ruby Red Ring" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Ruby Red Ring</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Aquamarine Ring"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Aquamarine+Ring"
+                    data-price="200"
+                    data-description="Inspired by the ocean, this ring features a soothing aquamarine-colored stone. Its gentle color is perfect for a serene look.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Aquamarine+Ring" alt="Aquamarine Ring" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Aquamarine Ring</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Sapphire Ring"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Sapphire+Ring"
+                    data-price="300"
+                    data-description="A sophisticated ring featuring a deep blue, sapphire-like stone. It's a classic accessory that pairs well with formal and evening wear.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Sapphire+Ring" alt="Sapphire Ring" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Sapphire Ring</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Amethyst Ring"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Amethyst+Ring"
+                    data-price="200"
+                    data-description="This elegant ring features a vibrant purple, amethyst-inspired stone. Its rich color and unique design make it a standout accessory.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Amethyst+Ring" alt="Amethyst Ring" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Amethyst Ring</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Delicate Diamond Band"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Delicate+Diamond+Band"
+                    data-price="500"
+                    data-description="A simple, yet sophisticated band adorned with small, sparkling faux diamonds. It's perfect for stacking or wearing on its own for a minimalist look.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Delicate+Diamond+Band" alt="Delicate Diamond Band" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Delicate Diamond Band</h3>
+                        <p class="text-gray-600 mt-1">₹ 500</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Vintage-inspired Ring"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Vintage-inspired+Ring"
+                    data-price="500"
+                    data-description="This ring's intricate design and antique finish give it a classic, vintage feel. A perfect accessory for a timeless style.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Vintage-inspired+Ring" alt="Vintage Ring" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Vintage-inspired Ring</h3>
+                        <p class="text-gray-600 mt-1">₹ 500</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Bold Statement Ring"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Bold+Statement+Ring"
+                    data-price="500"
+                    data-description="Make a statement with this bold and modern ring. Its unique geometric design and eye-catching color will add a dramatic touch to your look.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Bold+Statement+Ring" alt="Statement Ring" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Bold Statement Ring</h3>
+                        <p class="text-gray-600 mt-1">₹ 500</p>
+                    </div>
+                </div>
+
+                <!-- 10 Necklaces -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Classic Pendant"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Classic+Pendant"
+                    data-price="300"
+                    data-description="An elegant and simple pendant necklace that is perfect for everyday wear. The minimalist design adds a subtle touch of class to any outfit.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Classic+Pendant" alt="Pendant Necklace" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Classic Pendant</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Layered Choker"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Layered+Choker"
+                    data-price="200"
+                    data-description="A modern and trendy layered choker. Its multiple chains create a stylish, stacked look without the hassle of separate necklaces.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Layered+Choker" alt="Choker" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Layered Choker</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Bold Statement Necklace"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Bold+Statement+Necklace"
+                    data-price="1000"
+                    data-description="This chunky and eye-catching statement necklace is designed to be the centerpiece of your ensemble. Perfect for special occasions.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Bold+Statement+Necklace" alt="Statement Necklace" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Bold Statement Necklace</h3>
+                        <p class="text-gray-600 mt-1">₹ 1000</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Beaded Necklace"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Beaded+Necklace"
+                    data-price="100"
+                    data-description="Handcrafted with colorful beads, this necklace brings a playful and vibrant touch to your look. Great for a casual, bohemian style.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Beaded+Necklace" alt="Beaded Necklace" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Beaded Necklace</h3>
+                        <p class="text-gray-600 mt-1">₹ 100</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Cross Pendant"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Cross+Pendant"
+                    data-price="300"
+                    data-description="A classic and meaningful cross pendant. Its intricate detailing and polished finish make it a beautiful accessory for daily wear.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Cross+Pendant" alt="Cross Pendant" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Cross Pendant</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Heart Pendant"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Heart+Pendant"
+                    data-price="200"
+                    data-description="A sweet and simple heart-shaped pendant. It’s a timeless symbol of love and makes for a perfect gift or a lovely addition to your own collection.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Heart+Pendant" alt="Heart Necklace" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Heart Pendant</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Faux Pearl Necklace"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Faux+Pearl+Necklace"
+                    data-price="500"
+                    data-description="This elegant pearl necklace adds a touch of classic sophistication to any look. Perfect for a night out or a formal event.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Faux+Pearl+Necklace" alt="Pearl Necklace" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Faux Pearl Necklace</h3>
+                        <p class="text-gray-600 mt-1">₹ 500</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Silver Chain"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Silver+Chain"
+                    data-price="100"
+                    data-description="A simple, versatile silver chain that can be worn alone or layered with other necklaces. A must-have for any jewelry collection.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Silver+Chain" alt="Chain Necklace" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Silver Chain</h3>
+                        <p class="text-gray-600 mt-1">₹ 100</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Gold Choker"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Gold+Choker"
+                    data-price="200"
+                    data-description="This slim gold choker adds a subtle hint of glamour to your neck. Its simple design makes it a versatile piece for any occasion.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Gold+Choker" alt="Gold Choker" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Gold Choker</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Zirconia Studs"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Zirconia+Studs"
+                    data-price="500"
+                    data-description="Simple and elegant, these earrings feature a dazzling cubic zirconia stone. Perfect for adding a touch of sparkle to your daily look.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Zirconia+Studs" alt="Zirconia Studs" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Zirconia Studs</h3>
+                        <p class="text-gray-600 mt-1">₹ 500</p>
+                    </div>
+                </div>
+
+                <!-- 10 Earrings -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Minimalist Hoops"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Minimalist+Hoops"
+                    data-price="200"
+                    data-description="Lightweight and versatile, these minimalist hoops are a classic accessory that can be worn with any outfit.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Minimalist+Hoops" alt="Minimalist Hoops" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Minimalist Hoops</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Tassel Earrings"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Tassel+Earrings"
+                    data-price="300"
+                    data-description="These playful tassel earrings add a fun, bohemian flair to your look. Their vibrant color and unique texture are perfect for a festive occasion.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Tassel+Earrings" alt="Tassel Earrings" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Tassel Earrings</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Vintage Drop Earrings"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Vintage+Drop+Earrings"
+                    data-price="500"
+                    data-description="These vintage-inspired earrings feature a delicate drop design and intricate detailing. A beautiful accessory for a special evening out.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Vintage+Drop+Earrings" alt="Vintage Drop Earrings" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Vintage Drop Earrings</h3>
+                        <p class="text-gray-600 mt-1">₹ 500</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Faux Pearl Studs"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Faux+Pearl+Studs"
+                    data-price="100"
+                    data-description="Classic and elegant, these faux pearl studs are a wardrobe staple. They add a touch of timeless sophistication to any outfit.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Faux+Pearl+Studs" alt="Faux Pearl Studs" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Faux Pearl Studs</h3>
+                        <p class="text-gray-600 mt-1">₹ 100</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Crystal Cluster Earrings"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Crystal+Cluster+Earrings"
+                    data-price="400"
+                    data-description="These dazzling crystal cluster earrings are designed to catch the light and add a touch of glamour to your look. Perfect for a night out.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Crystal+Cluster+Earrings" alt="Crystal Cluster Earrings" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Crystal Cluster Earrings</h3>
+                        <p class="text-gray-600 mt-1">₹ 400</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Feather Earrings"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Feather+Earrings"
+                    data-price="300"
+                    data-description="Lightweight and playful, these feather earrings add a unique and artistic touch to your style. Perfect for a bohemian look.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Feather+Earrings" alt="Feather Earrings" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Feather Earrings</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Drop Earrings"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Drop+Earrings"
+                    data-price="400"
+                    data-description="These elegant drop earrings feature a delicate chain and a single, stunning stone. They are perfect for adding a subtle touch of glamour to your look.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Drop+Earrings" alt="Drop Earrings" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Drop Earrings</h3>
+                        <p class="text-gray-600 mt-1">₹ 400</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Hoop Earrings"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Hoop+Earrings"
+                    data-price="300"
+                    data-description="A classic pair of gold hoop earrings. Their simple, timeless design makes them a versatile accessory for any occasion.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Hoop+Earrings" alt="Hoop Earrings" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Hoop Earrings</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Silver Huggies"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Silver+Huggies"
+                    data-price="200"
+                    data-description="These delicate silver huggie earrings are designed to fit snugly around your lobe. They are perfect for stacking or wearing alone for a minimalist look.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Silver+Huggies" alt="Silver Huggies" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Silver Huggies</h3>
+                        <p class="text-gray-600 mt-1">₹ 200</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-transform transform hover:scale-105 cursor-pointer product-card"
+                    data-name="Gold Studs"
+                    data-image="https://placehold.co/400x300/e5e7eb/6b7280?text=Gold+Studs"
+                    data-price="300"
+                    data-description="These simple and classic gold studs are a must-have for any jewelry collection. They are perfect for everyday wear and a great gift for any occasion.">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Gold+Studs" alt="Gold Studs" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Gold Studs</h3>
+                        <p class="text-gray-600 mt-1">₹ 300</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+    
+    <!-- Product Modal (hidden by default) -->
+    <div id="product-modal" class="modal-overlay hidden">
+        <div class="modal w-full max-w-2xl flex flex-col md:flex-row items-center p-6 bg-white rounded-xl shadow-2xl">
+            <img id="modal-image" src="" alt="Product Image" class="w-full md:w-1/2 rounded-lg object-cover mb-4 md:mb-0 md:mr-6">
+            <div class="w-full md:w-1/2">
+                <h2 id="modal-name" class="text-2xl font-bold text-gray-900 mb-2"></h2>
+                <p id="modal-description" class="text-gray-600 text-sm mb-4"></p>
+                <p id="modal-price" class="text-3xl font-extrabold text-blue-600 mb-6"></p>
+                <div class="flex items-center space-x-2 mb-6">
+                    <label for="quantity" class="text-gray-700 font-medium">Quantity:</label>
+                    <input type="number" id="quantity" value="1" min="1" class="w-16 p-2 rounded-md border border-gray-300 text-center">
+                </div>
+                <button id="add-to-cart-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200">Add to Cart</button>
+            </div>
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Cart Modal (hidden by default) -->
+    <div id="cart-modal" class="modal-overlay hidden">
+        <div class="modal w-full max-w-xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Your Cart</h2>
+            <div id="cart-items" class="space-y-4 max-h-80 overflow-y-auto pr-2">
+                <!-- Cart items will be dynamically added here -->
+                <p class="text-gray-500 text-center">Your cart is empty.</p>
+            </div>
+            <div id="cart-summary" class="mt-6 pt-4 border-t border-gray-200">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xl font-bold text-gray-800">Total:</span>
+                    <span id="cart-total" class="text-2xl font-extrabold text-blue-600">₹ 0</span>
+                </div>
+                <!-- This button now links to the Google Form for UPI payment -->
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScomhm45u6irDknanCSVnRJLlDYXuhidrhj1GwS0RaaGujy4w/viewform?usp=header" target="_blank" class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200">
+                    Proceed to Checkout
+                </a>
+            </div>
+            <button id="close-cart-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Contact Modal (hidden by default) -->
+    <div id="contact-modal" class="modal-overlay hidden">
+        <div class="modal w-full max-w-sm">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Contact Us</h2>
+            <p class="text-gray-600 mb-6">You can reach us anytime at the email below.</p>
+            <div class="bg-gray-100 p-4 rounded-lg text-center font-mono break-all">
+                <a href="mailto:ainakboy01@gmail.com" class="text-blue-600 hover:underline">ainakboy01@gmail.com</a>
+            </div>
+            <button id="close-contact-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Message Box (initially hidden) -->
+    <div id="message-box" class="message-box hidden">
+        <p id="message-text" class="text-gray-800 font-semibold mb-4"></p>
+        <button id="message-close-btn" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Close</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const productsSection = document.getElementById('products-section');
+            const cartButton = document.getElementById('cart-button');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalEl = document.getElementById('cart-total');
+            const productModal = document.getElementById('product-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            const messageBox = document.getElementById('message-box');
+            const messageText = document.getElementById('message-text');
+            const messageCloseBtn = document.getElementById('message-close-btn');
+            const contactButton = document.getElementById('contact-button');
+            const contactModal = document.getElementById('contact-modal');
+            const closeContactBtn = document.getElementById('close-contact-btn');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Function to display a temporary message
+            function showMessage(message) {
+                messageText.textContent = message;
+                messageBox.classList.remove('hidden');
+            }
+
+            // Function to render cart items
+            function renderCart() {
+                cartItemsContainer.innerHTML = '';
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center">Your cart is empty.</p>';
+                    cartTotalEl.textContent = '₹ 0';
+                    return;
+                }
+
+                let total = 0;
+                cart.forEach((item, index) => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'flex justify-between items-center bg-gray-50 p-3 rounded-lg';
+                    itemEl.innerHTML = `
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800">${item.name}</p>
+                            <p class="text-sm text-gray-600">₹ ${item.price} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="font-bold text-gray-900">₹ ${item.price * item.quantity}</span>
+                            <button class="remove-item-btn text-red-500 hover:text-red-700 font-bold" data-index="${index}">
+                                &times;
+                            </button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemEl);
+                    total += item.price * item.quantity;
+                });
+                cartTotalEl.textContent = `₹ ${total}`;
+            }
+
+            // Event listener for product cards
+            productsSection.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                if (card) {
+                    const name = card.dataset.name;
+                    const image = card.dataset.image;
+                    const price = parseFloat(card.dataset.price);
+                    const description = card.dataset.description;
+
+                    document.getElementById('modal-name').textContent = name;
+                    document.getElementById('modal-image').src = image;
+                    document.getElementById('modal-price').textContent = `₹ ${price}`;
+                    document.getElementById('modal-description').textContent = description;
+                    document.getElementById('add-to-cart-btn').dataset.price = price;
+                    document.getElementById('add-to-cart-btn').dataset.name = name;
+                    
+                    productModal.classList.remove('hidden');
+                }
+            });
+
+            // Event listener for "Add to Cart" button in modal
+            addToCartBtn.addEventListener('click', () => {
+                const itemName = addToCartBtn.dataset.name;
+                const itemPrice = parseFloat(addToCartBtn.dataset.price);
+                const quantity = parseInt(document.getElementById('quantity').value, 10);
+                
+                const existingItem = cart.find(item => item.name === itemName);
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({ name: itemName, price: itemPrice, quantity: quantity });
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                productModal.classList.add('hidden');
+                showMessage(`${itemName} added to cart!`);
+            });
+
+            // Event listener for removing items from cart
+            cartItemsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-item-btn')) {
+                    const itemIndex = parseInt(e.target.dataset.index, 10);
+                    cart.splice(itemIndex, 1);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                }
+            });
+
+            // Event listeners to close modals
+            closeModalBtn.addEventListener('click', () => productModal.classList.add('hidden'));
+            closeCartBtn.addEventListener('click', () => cartModal.classList.add('hidden'));
+            closeContactBtn.addEventListener('click', () => contactModal.classList.add('hidden'));
+
+            // Event listener for cart button
+            cartButton.addEventListener('click', () => {
+                renderCart();
+                cartModal.classList.remove('hidden');
+            });
+            
+            // Event listener for contact button
+            contactButton.addEventListener('click', () => {
+                contactModal.classList.remove('hidden');
+            });
+            
+            // Event listener for message box close button
+            messageCloseBtn.addEventListener('click', () => {
+                messageBox.classList.add('hidden');
+            });
+
+            // Mobile menu toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
